@@ -100,7 +100,9 @@ export type Database = {
         Relationships: [];
       };
     };
-    Views: Record<never, never>;
+    Views: {
+      [_ in never]: never;
+    };
     Functions: {
       start: {
         Args: { p_rates: Json };

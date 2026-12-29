@@ -1,0 +1,108 @@
+<section *transloco="let t" class="converter" aria-labelledby="converter-title">
+  <h1 id="converter-title">{{ t('converter.title') }}</h1>
+  <div class="converter-card">
+    <div class="converter-top">
+      <div class="side">
+        <label for="amount">{{ t('converter.send') }}</label>
+        <div>
+          <input
+            #box
+            id="amount"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            dir="ltr"
+            maxlength="17"
+            placeholder="0"
+            [value]="desk.typed()"
+            [attr.aria-invalid]="desk.typed() !== '' && !desk.amount()"
+            (input)="handleTyped(box.value)"
+            (blur)="handleLeft()"
+          />
+          <app-currency-picker
+            [code]="desk.pair().base"
+            [label]="t('converter.send')"
+            (picked)="desk.choose('base', $event)"
+          />
+        </div>
+      </div>
+      <button
+        type="button"
+        class="swap"
+        [attr.aria-label]="t('converter.swap')"
+        aria-keyshortcuts="s"
+        [title]="t('converter.swap') + ' (S)'"
+        (click)="desk.swap()"
+      >
+        <span class="glyph is-swap" aria-hidden="true"></span>
+      </button>
+      <div class="side">
+        <span id="received">{{ t('converter.receive') }}</span>
+        <div>
+          <output for="amount" aria-labelledby="received" dir="ltr" [class.is-empty]="!isReady()">{{
+            result()
+          }}</output>
+          <app-currency-picker
+            [code]="desk.pair().quote"
+            [label]="t('converter.receive')"
+            (picked)="desk.choose('quote', $event)"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="converter-foot">
+      @if (desk.rate()) {
+        <p dir="ltr">1 {{ desk.pair().base }} = {{ rate() }} {{ desk.pair().quote }}</p>
+      } @else if (desk.hasFailed()) {
+        <p role="alert">
+          {{ t('ratesFailed') }}
+          <button type="button" class="link" (click)="desk.reload()">{{ t('common.retry') }}</button>
+        </p>
+      } @else {
+        <p>{{ t(desk.market() ? 'converter.none' : 'converter.wait') }}</p>
+      }
+      <div>
+        <button
+          type="button"
+          class="btn"
+          [class.is-on]="desk.isPinned()"
+          aria-keyshortcuts="f"
+          [attr.aria-pressed]="desk.isPinned()"
+          (click)="desk.toggle(desk.pair())"
+        >
+          <span
+            class="glyph"
+            [class.is-star-filled]="desk.isPinned()"
+            [class.is-star]="!desk.isPinned()"
+            aria-hidden="true"
+          ></span>
+          {{ t(desk.isPinned() ? 'converter.pinned' : 'converter.pin') }}
+        </button>
+        <button type="button" class="btn" aria-keyshortcuts="l" [disabled]="!isReady()" (click)="desk.record()">
+          {{ t('converter.log') }}
+        </button>
+      </div>
+    </div>
+  </div>
+  @if (isReady()) {
+    <p class="fee">
+      <label for="fee">{{ t('fee.with') }}</label>
+      <select #kept id="fee" (change)="fee.set(+kept.value)">
+        @for (percent of fees; track percent) {
+          <option [value]="percent" [selected]="percent === fee()">{{ percent }}%</option>
+        }
+      </select>
+      @if (fee()) {
+        <span
+          >{{ t('fee.gets') }} <bdi dir="ltr">{{ real().gets }} {{ desk.pair().quote }}</bdi
+          >{{ t('comma') }}{{ t('fee.less', { less: real().less }) }}</span
+        >
+      } @else {
+        <span>{{ t('fee.none') }}</span>
+      }
+    </p>
+  }
+  @if (desk.market()?.isOld) {
+    <p role="status" class="old">{{ t('old', { day: desk.market()?.day }) }}</p>
+  }
+</section>

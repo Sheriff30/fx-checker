@@ -1,0 +1,115 @@
+<ng-container *transloco="let t">
+  @if (found.status() === 'error') {
+    <div role="alert" class="nothing">
+      <h2>{{ t('history.none') }}</h2>
+      <p>{{ t('history.noneText', { pair: desk.pair().base + '/' + desk.pair().quote }) }}</p>
+      <button type="button" class="btn" (click)="found.reload()">{{ t('common.retry') }}</button>
+    </div>
+  } @else {
+    <div class="history-head">
+      <dl class="stats" [class.is-waiting]="found.isLoading()">
+        <div>
+          <dt>{{ t('history.open') }}</dt>
+          <dd dir="ltr">{{ stats().open }}</dd>
+        </div>
+        <div>
+          <dt>{{ t('history.last') }}</dt>
+          <dd dir="ltr">{{ stats().last }}</dd>
+        </div>
+        <div>
+          <dt>{{ t('history.change') }}</dt>
+          <dd dir="ltr" [class.is-up]="stats().isUp" [class.is-down]="stats().isDown">{{ stats().change }}</dd>
+        </div>
+        <div>
+          <dt>{{ t('history.percent') }}</dt>
+          <dd><app-change [percent]="stats().percent" /></dd>
+        </div>
+      </dl>
+      <div role="group" class="ranges" dir="ltr" [attr.aria-label]="t('history.range')">
+        @for (each of ranges; track each) {
+          <button
+            type="button"
+            [attr.aria-pressed]="each === range()"
+            [attr.aria-label]="t('ranges.' + each)"
+            (click)="range.set(each)"
+          >
+            {{ each }}
+          </button>
+        }
+      </div>
+    </div>
+    <section class="chart panel" aria-labelledby="chart-title" [class.is-waiting]="found.isLoading()">
+      <header>
+        <h2 id="chart-title" dir="ltr">{{ desk.pair().base }}/{{ desk.pair().quote }}</h2>
+        <p aria-live="polite">{{ note() }}</p>
+      </header>
+      <div class="chart-body" dir="ltr">
+        <ul aria-hidden="true" class="chart-scale">
+          @for (value of scale(); track $index) {
+            <li>{{ value }}</li>
+          }
+        </ul>
+        <svg
+          class="chart-line"
+          role="slider"
+          tabindex="0"
+          preserveAspectRatio="none"
+          aria-orientation="horizontal"
+          [attr.viewBox]="'0 0 ' + size.width + ' ' + size.height"
+          [attr.aria-label]="t('history.walk')"
+          aria-valuemin="0"
+          [attr.aria-valuemax]="points().length - 1"
+          [attr.aria-valuenow]="at() ?? points().length - 1"
+          [attr.aria-valuetext]="note()"
+          (pointermove)="handleMove($event)"
+          (pointerdown)="handleMove($event)"
+          (pointerleave)="at.set(null)"
+          (blur)="at.set(null)"
+          (keydown)="handleKey($event)"
+        >
+          <defs>
+            <linearGradient id="under" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" class="under-from" />
+              <stop offset="1" class="under-to" />
+            </linearGradient>
+          </defs>
+          <path
+            class="grid"
+            [attr.d]="
+              'M0 1H' +
+              size.width +
+              'M0 ' +
+              size.height / 2 +
+              'H' +
+              size.width +
+              'M0 ' +
+              (size.height - 1) +
+              'H' +
+              size.width
+            "
+          />
+          @if (points().length) {
+            <path fill="url(#under)" [attr.d]="line().path + 'V' + size.height + 'H0Z'" />
+            <path class="stroke" [attr.d]="line().path" />
+          }
+          @if (spot(); as spot) {
+            <path class="cross" [attr.d]="'M' + spot.x + ' 0V' + size.height" />
+          }
+        </svg>
+        @if (spot(); as spot) {
+          <span
+            class="chart-dot"
+            aria-hidden="true"
+            [style.--x]="spot.x / size.width"
+            [style.--y]="spot.y / size.height"
+          ></span>
+        }
+        <ul aria-hidden="true" class="chart-dates">
+          @for (date of dates(); track $index) {
+            <li>{{ date }}</li>
+          }
+        </ul>
+      </div>
+    </section>
+  }
+</ng-container>

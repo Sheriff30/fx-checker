@@ -1,0 +1,89 @@
+<ng-container *transloco="let t">
+  <button
+    #button
+    #origin="cdkOverlayOrigin"
+    cdkOverlayOrigin
+    type="button"
+    class="currency"
+    aria-haspopup="listbox"
+    [attr.aria-expanded]="isOpen()"
+    [attr.aria-label]="label() + t('comma') + names.of(code())"
+    (click)="handleOpen()"
+  >
+    <img [src]="'images/flags/' + code().toLowerCase() + '.webp'" alt="" width="20" height="20" />
+    <span>{{ code() }}</span>
+    <span class="glyph is-caret" aria-hidden="true"></span>
+  </button>
+  <ng-template
+    cdkConnectedOverlay
+    [cdkConnectedOverlayOrigin]="origin"
+    [cdkConnectedOverlayOpen]="isOpen()"
+    [cdkConnectedOverlayPositions]="[
+      { originX: 'end', originY: 'bottom', overlayX: 'end', overlayY: 'top', offsetY: 8 },
+      { originX: 'end', originY: 'top', overlayX: 'end', overlayY: 'bottom', offsetY: -8 },
+    ]"
+    [cdkConnectedOverlayPush]="true"
+    [cdkConnectedOverlayViewportMargin]="8"
+    (overlayOutsideClick)="isOpen.set(false)"
+    (attach)="handleShown()"
+  >
+    <div class="picker">
+      <label class="picker-search">
+        <span class="glyph is-search" aria-hidden="true"></span>
+        <input
+          #box
+          type="text"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="true"
+          autocomplete="off"
+          dir="auto"
+          [id]="id + '-search'"
+          [attr.aria-controls]="id"
+          [attr.aria-activedescendant]="flat()[at()] ? id + '-' + flat()[at()] : null"
+          [attr.aria-label]="t('picker.search')"
+          [placeholder]="t('picker.search')"
+          (input)="handleSearch(box.value)"
+          (keydown)="handleKey($event)"
+        />
+      </label>
+      <div role="listbox" class="picker-list" tabindex="-1" [id]="id" [attr.aria-label]="label()">
+        @for (group of groups(); track group.key) {
+          <div role="group" [attr.aria-labelledby]="id + group.key">
+            <p class="picker-group" [id]="id + group.key">
+              <span>{{ t(group.key) }}</span><span aria-hidden="true">{{ group.codes.length }}</span>
+            </p>
+            @for (code of group.codes; track code) {
+              <!-- The keys belong to the search box above, which moves through these. -->
+              <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events -->
+              <div
+                role="option"
+                tabindex="-1"
+                class="picker-option"
+                [id]="id + '-' + code"
+                [class.is-active]="flat()[at()] === code"
+                [attr.aria-selected]="code === this.code()"
+                (click)="handlePick(code)"
+              >
+                <img
+                  [src]="'images/flags/' + code.toLowerCase() + '.webp'"
+                  alt=""
+                  width="20"
+                  height="20"
+                  loading="lazy"
+                />
+                <span>{{ code }}</span>
+                <small>{{ names.of(code) }}</small>
+                @if (code === this.code()) {
+                  <span class="glyph is-check" aria-hidden="true"></span>
+                }
+              </div>
+            }
+          </div>
+        } @empty {
+          <p class="picker-none">{{ t('picker.none') }}</p>
+        }
+      </div>
+    </div>
+  </ng-template>
+</ng-container>

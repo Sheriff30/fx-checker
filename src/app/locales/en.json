@@ -1,0 +1,197 @@
+{
+  "app": {
+    "name": "FX Checker",
+    "skip": "Skip to content",
+    "other": "العربية",
+    "toLight": "Use the light theme",
+    "toDark": "Use the dark theme"
+  },
+  "common": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "retry": "Try again",
+    "notification": "Notification",
+    "page": "Page {page}",
+    "nextPage": "Next page",
+    "previousPage": "Previous page",
+    "pages": "Pages",
+    "loadFailed": "We couldn’t load this.",
+    "save": "Save",
+    "delete": "Delete"
+  },
+  "nav": {
+    "main": "Main menu",
+    "open": "Open the menu"
+  },
+  "account": {
+    "open": "{name}’s account",
+    "signOut": "Sign out",
+    "guest": "Your account",
+    "visitor": "You’re a guest",
+    "visitorHint": "An account keeps what you make here.",
+    "signedOut": "You’re signed out."
+  },
+  "auth": {
+    "name": "Your name",
+    "email": "Email",
+    "password": "Password",
+    "login": {
+      "title": "Sign in",
+      "text": "Welcome back. Sign in to continue.",
+      "submit": "Sign in",
+      "forgot": "Forgot your password?",
+      "new": "New here?"
+    },
+    "signUp": {
+      "title": "Create an account",
+      "text": "It takes a minute.",
+      "submit": "Create the account",
+      "have": "Already have an account?",
+      "confirm": "Check {email} for a link to confirm your account, then sign in."
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "text": "Enter your email and we’ll send you a link to choose a new one.",
+      "submit": "Send the link",
+      "sent": "If there is an account for {email}, a link is on its way.",
+      "back": "Back to signing in"
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "password": "New password",
+      "submit": "Save the password",
+      "again": "Send a new link"
+    }
+  },
+  "errors": {
+    "required": "This can’t be empty.",
+    "email": "Enter a valid email address.",
+    "minLength": "Use at least {minLength} characters.",
+    "maxLength": "Use {maxLength} characters at most.",
+    "badCredentials": "The email or password is incorrect.",
+    "weakPassword": "That password is too easy to guess. Try a longer one.",
+    "expiredLink": "This link has expired or was already used. Ask for a new one.",
+    "connection": "That didn’t go through. Check your connection and try again."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "It may have moved, or the address has a typo.",
+    "home": "Go home"
+  },
+  "comma": ", ",
+  "failed": "That didn’t go through. Try again.",
+  "deskFailed": "We couldn’t open your favorites and your log. The rates still work.",
+  "ratesFailed": "We couldn’t get the rates.",
+  "old": "We couldn’t reach the rates. These are from {day}.",
+  "sources": "{count} currencies · EOD · Central bank data",
+  "ticker": "Live markets",
+  "credit": "Reference rates, once a day, from",
+  "desk": {
+    "tab": "Check the rate"
+  },
+  "converter": {
+    "title": "Check the rate",
+    "send": "Send",
+    "receive": "Receive",
+    "swap": "Swap the two currencies",
+    "pin": "Favorite",
+    "pinned": "Favorited",
+    "log": "Log conversion",
+    "wait": "Getting the rates…",
+    "none": "There is no rate for this pair today."
+  },
+  "fee": {
+    "with": "After a fee of",
+    "gets": "you get",
+    "less": "{less} less",
+    "none": "the middle rate, which few people are given"
+  },
+  "picker": {
+    "search": "Search currencies...",
+    "popular": "Popular",
+    "others": "Other currencies",
+    "none": "No currency is called that."
+  },
+  "tabs": {
+    "label": "What to look at",
+    "history": "History",
+    "compare": "Compare",
+    "favorites": "Favorites",
+    "log": "Log",
+    "alerts": "Alerts"
+  },
+  "history": {
+    "open": "Open",
+    "last": "Last",
+    "change": "Change",
+    "percent": "% change",
+    "range": "How far back",
+    "walk": "The rate over time. The arrow keys go from day to day.",
+    "none": "No chart data available",
+    "noneText": "We couldn’t load rate history for {pair} right now. This usually clears up in a minute."
+  },
+  "ranges": {
+    "1D": "One day",
+    "1W": "One week",
+    "1M": "One month",
+    "3M": "Three months",
+    "1Y": "One year",
+    "5Y": "Five years"
+  },
+  "compare": {
+    "title": "Multi-currency",
+    "from": "{amount} from {base}",
+    "count": "No pairs | {count} pair | {count} pairs",
+    "pin": "Favorite {pair}",
+    "none": "No comparison available",
+    "noneText": "Enter an amount in SEND above to see what your money is worth in other currencies."
+  },
+  "pins": {
+    "title": "Pinned pairs",
+    "count": "No favorites | {count} favorite | {count} favorites",
+    "load": "Convert {pair}",
+    "unpin": "Unpin {pair}",
+    "none": "No pinned pairs yet",
+    "noneText": "Pin a pair to track its rate here. Tap the star icon on any conversion or comparison row."
+  },
+  "log": {
+    "title": "Conversion log",
+    "count": "None logged | {count} logged | {count} logged",
+    "clear": "Clear all",
+    "clearTitle": "Clear the whole log?",
+    "clearText": "It can’t be brought back. Download it first if you may want it.",
+    "remove": "Delete {pair}",
+    "today": "Today",
+    "done": "{pair} is in your log.",
+    "none": "No conversions logged yet",
+    "noneText": "Press LOG CONVERSION to keep one here, with its rate. Later you see what the same money would bring that day."
+  },
+  "ago": {
+    "now": "now",
+    "minutes": "{n}m",
+    "hours": "{n}h",
+    "day": "{n}"
+  },
+  "file": {
+    "when": "When",
+    "from": "From",
+    "to": "To",
+    "amount": "Amount",
+    "rate": "Rate",
+    "received": "Received"
+  },
+  "alerts": {
+    "title": "Rate alerts",
+    "count": "None yet | {count} alert | {count} alerts",
+    "when": "Tell me when 1 {base} is",
+    "add": "Watch it",
+    "note": "Rates come out once a day, and we look when you open this page.",
+    "wrong": "Write a rate other than today’s.",
+    "up": "{percent}% to go up",
+    "down": "{percent}% to go down",
+    "hit": "Reached on {day}",
+    "now": "now {rate}",
+    "remove": "Stop watching {pair}",
+    "reached": "{pair} has reached {target}."
+  }
+}

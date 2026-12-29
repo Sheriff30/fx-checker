@@ -1,0 +1,53 @@
+<div *transloco="let t" class="desk">
+  <app-converter />
+  <div class="details">
+    <div role="tablist" class="tabs" [attr.aria-label]="t('tabs.label')">
+      @for (each of tabs; track each) {
+        <button
+          type="button"
+          role="tab"
+          [id]="'tab-' + each"
+          aria-controls="panel"
+          [attr.aria-selected]="tab() === each"
+          [tabindex]="tab() === each ? 0 : -1"
+          (click)="tab.set(each)"
+          (keydown)="handleTabKey($event)"
+        >
+          {{ t('tabs.' + each) }}
+          @if (counts()[each] !== undefined) {
+            <span class="badge">{{ counts()[each] }}</span>
+          }
+        </button>
+      }
+    </div>
+    <label class="tab-select">
+      <span class="sr-only">{{ t('tabs.label') }}</span>
+      <select #chosen (change)="handleSelect(chosen.value)">
+        @for (each of tabs; track each) {
+          <option [value]="each" [selected]="tab() === each">
+            {{ t('tabs.' + each) }}{{ counts()[each] === undefined ? '' : ' (' + counts()[each] + ')' }}
+          </option>
+        }
+      </select>
+    </label>
+    <div role="tabpanel" id="panel" [attr.aria-labelledby]="'tab-' + tab()">
+      @switch (tab()) {
+        @case ('history') {
+          <app-history-tab [(range)]="range" />
+        }
+        @case ('compare') {
+          <app-compare-tab />
+        }
+        @case ('favorites') {
+          <app-favorites-tab />
+        }
+        @case ('log') {
+          <app-log-tab />
+        }
+        @case ('alerts') {
+          <app-alerts-tab />
+        }
+      }
+    </div>
+  </div>
+</div>

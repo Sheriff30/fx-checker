@@ -2,7 +2,7 @@
 
 Exchange rates, their history, and what your money would bring.
 
-**Live:** https://LIVE
+**Live:** https://fx-checker-amber.vercel.app
 
 ## What it does
 
